@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>历史图</title>
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.2/dist/echarts.min.js"></script>
+    <style>
+           #s1{
+    border:1px solid black;
+    width:75%;
+    height:600px;
+    float:left;
+    margin-left:200px;
+    margin-top:50px;
+    background-color:opacity:1;
+    }
+               #s2{
+    border:1px solid black;
+    width:75%;
+    height:600px;
+    float:left;
+    margin-left:200px;
+    margin-top:50px;
+    background-color:white;
+    }
+            #main{
+    border:1px solid black;
+    width:75%;
+    height:600px;
+    float:left;
+    margin-left:200px;
+    margin-top:50px;
+    background-color:'';
+        }
+                            	.topnav{
+				overflow: hidden;
+				background-color: darkslategray;
+				width: 100%;
+				height: 50px;
+				opacity:0.6;
+			}
+			.little-middle{
+				background-color: aquamarine;
+				width: 100%;
+				height: 3px;
+				opacity:0.8;
+			}
+			.topnav a {
+			  float: right;
+			  display: block;
+			  color: #f2f2f2;
+			  text-align: center;
+			  padding: 14px 16px;
+			  text-decoration: none;
+			  width: 100px;
+
+			}
+			.topnav a:hover {
+			  background-color: #ddd;
+			  color: black;
+			  text-align: center;
+			  opacity:0.8;
+			}
+			body{
+			background-image:url(https://img.tukuppt.com/ad_preview/00/12/74/5c996551ad120.jpg!/fw/980);
+			}
+
+    </style>
+</head>
+<div class="topnav">
+
+			<a href="shuoming.html">使用说明</a>
+			<a href="show.html">可视化</a>
+			<a href="yuce.html">预测数据</a>
+			<a href="index.html">首页</a>
+</div>
+<body>
+
+  <div id="s1"></div>
+  <div id="s2"></div>
+  <div id="s3"></div>
+  <div id="main"></div>
+  <script type="text/javascript">
+  var myChart = echarts.init(document.getElementById('s1'));
+const markLineOpt = {
+  animation: false,
+  data: [
+    [
+      {
+        coord: [0, 3],
+        symbol: 'none'
+      },
+      {
+        coord: [20, 13],
+        symbol: 'none'
+      }
+    ]
+  ]
+};
+option = {
+  title: {
+    text: "股票历史散点图",
+    left: 'center',
+    top: 0,
+
+  },
+  grid: [
+    { left: '7%', top: '7%', width: '38%', height: '38%' },
+    { right: '7%', top: '7%', width: '38%', height: '38%' },
+    { left: '7%', bottom: '7%', width: '38%', height: '38%' },
+    { right: '7%', bottom: '7%', width: '38%', height: '38%' }
+  ],
+  tooltip: {
+    formatter: 'Group {a}: ({c})'
+  },
+  xAxis: [
+    { gridIndex: 0, min: -2, max: 3 },
+    { gridIndex: 1, min: -2, max: 3 },
+    { gridIndex: 2, min: -2, max: 3 },
+    { gridIndex: 3, min: -2, max: 3 }
+  ],
+  yAxis: [
+    { gridIndex: 0, min: -2, max: 2 },
+    { gridIndex: 1, min: -2, max: 2 },
+    { gridIndex: 2, min: -2, max: 2 },
+    { gridIndex: 3, min: -2, max: 2 }
+  ],
+  series: [
+    {
+      name: 'close',
+      type: 'scatter',
+      xAxisIndex: 0,
+      yAxisIndex: 0,
+      data: {{y4}},
+      markLine: markLineOpt
+    },
+    {
+      name: 'high',
+      type: 'scatter',
+      xAxisIndex: 1,
+      yAxisIndex: 1,
+      data: {{y1}},
+      markLine: markLineOpt
+    },
+    {
+      name: 'low',
+      type: 'scatter',
+      xAxisIndex: 2,
+      yAxisIndex: 2,
+      data: {{y2}},
+      markLine: markLineOpt
+    },
+    {
+      name: 'open',
+      type: 'scatter',
+      xAxisIndex: 3,
+      yAxisIndex: 3,
+      data: {{y3}},
+      markLine: markLineOpt
+    }
+  ]
+};
+myChart.setOption(option);
+  </script>
+<script type="text/javascript">var myChart = echarts.init(document.getElementById('s2'));
+    var option = {
+     backgroundColor:'rgba(128, 128, 128, 0.1)',
+  color: ['#80FFA5', '#00DDFF', '#37A2FF', '#FF0087', '#FFBF00'],
+  title: {
+    text: '股票交易额图',
+    left:'center'
+  },
+  tooltip: {
+    trigger: 'axis',
+    axisPointer: {
+      type: 'cross',
+      label: {
+        backgroundColor: '#6a7985'
+      }
+    }
+  },
+  legend: {
+    data: ['Line 1', 'Line 2', 'Line 3', 'Line 4',]
+  },
+  toolbox: {
+    feature: {
+      saveAsImage: {}
+    }
+  },
+  grid: {
+    left: '3%',
+    right: '4%',
+    bottom: '3%',
+    containLabel: true
+  },
+  xAxis: [
+    {
+      type: 'category',
+      boundaryGap: false,
+      data: {{x|tojson}}
+    }
+  ],
+  yAxis: [
+    {
+      type: 'value'
+    }
+  ],
+  series: [
+    {
+      name: 'volume',
+      type: 'line',
+      stack: 'Total',
+      smooth: true,
+      lineStyle: {
+        width: 0
+      },
+      showSymbol: false,
+      areaStyle: {
+        opacity: 0.8,
+        color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+          {
+            offset: 0,
+            color: 'rgb(255, 158, 68)'
+          },
+          {
+            offset: 1,
+            color: 'rgb(255,70, 131)'
+          }
+        ])
+      },
+      emphasis: {
+        focus: 'series'
+      },
+      data: {{y5}}
+    }
+  ]
+};
+  myChart.setOption(option);</script>
+    <script type="text/javascript">
+        // 基于准备好的dom，初始化echarts实例
+        var myChart = echarts.init(document.getElementById('main'));
+
+        // 指定图表的配置项和数据
+ var option = {
+  title: {
+    text: '股票走势历史图3',
+    left:'center'
+  },
+  tooltip: {
+    trigger: 'axis'
+  },
+  legend: {
+    data: ['Email', 'Union Ads', 'Video Ads', 'Direct', 'Search Engine']
+  },
+  grid: {
+    left: '3%',
+    right: '4%',
+    bottom: '3%',
+    containLabel: true
+  },
+  toolbox: {
+    feature: {
+      saveAsImage: {}
+    }
+  },
+  xAxis: {
+    type: 'category',
+    boundaryGap: false,
+    data: {{x|tojson}}
+  },
+  yAxis: {
+    type: 'value'
+  },
+  series: [
+    {
+      name: 'open',
+      type: 'line',
+      stack: 'Total',
+      data: {{y1}}
+    },
+    {
+      name: 'close',
+      type: 'line',
+      stack: 'Total',
+      data: {{y2}}
+    },
+    {
+      name: 'high',
+      type: 'line',
+      stack: 'Total',
+      data: {{y3}}
+    },
+    {
+      name: 'low',
+      type: 'line',
+      stack: 'Total',
+      data: {{y4}}
+    },
+
+  ]
+};
+
+        // 使用刚指定的配置项和数据显示图表。
+        myChart.setOption(option);
+</script>
+<script type="text/javascript">
+var myChart = echarts.init(document.getElementById('s3'));
+
+</script>
+</body>
+</html>

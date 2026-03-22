@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>主页</title>
+    <style>
+.center {
+    margin: auto;
+    width: 500px;
+    height:100px;
+    border: 3px solid green;
+    padding: 20px;
+    background-color:white;
+    margin-top:300px;
+}
+        	.topnav{
+				overflow: hidden;
+				background-color: darkslategray;
+				width: 100%;
+				height: 50px;
+			}
+			.little-middle{
+				background-color: aquamarine;
+				width: 100%;
+				height: 3px;
+				opacity:0.8;
+			}
+			.topnav a {
+			  float: right;
+			  display: block;
+			  color: #f2f2f2;
+			  text-align: center;
+			  padding: 14px 16px;
+			  text-decoration: none;
+			  width: 100px;
+			}
+			.topnav a:hover {
+			  background-color: #ddd;
+			  color: black;
+			  text-align: center;
+			  opacity:0.8;
+			}
+			body{
+			background-image:url('https://www.leixue.com/uploads/2021/08/stock.jpg');
+			}
+
+    </style>
+</head>
+<body>
+
+        <div class="topnav">
+			<a href="shuoming.html">使用说明</a>
+			<a href="show.html">可视化</a>
+			<a href="yuce.html">预测数据</a>
+			<a href="index.html">首页</a>
+
+		</div>
+		<div class="center">
+		<form action="/upload" method="POST" enctype="multipart/form-data">
+			<a style="font-size:15px;text-align:center;">请上传股市数据:</a></br>
+			<input type="file" name="file" ><br>
+			<input type="submit" value="提交" style="width:50px height:30px">
+		</form>
+		</div>
+</body>
+</html>
